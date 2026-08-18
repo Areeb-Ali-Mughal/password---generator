@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Generator</title>
+    <meta name="description" content="A clean, responsive, and easy-to-use Password Generator built with HTML5, CSS3, and Vanilla JavaScript." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-wrapper" id="app">
+      <!-- Header -->
+      <header class="app-header" id="header">
+        <div class="brand-badge" id="brand-badge">
+          <span class="brand-icon" aria-hidden="true">🔑</span>
+          <span>Password Generator</span>
+        </div>
+        <h1 class="app-title" id="app-title">Password Generator</h1>
+        <p class="app-subtitle" id="app-subtitle">
+          Create strong, customizable passwords instantly with HTML, CSS and JavaScript.
+        </p>
+      </header>
+
+      <!-- Generator Card -->
+      <section class="generator-card" id="generator-card" aria-label="Password Generator">
+        <!-- Display Output Section -->
+        <div class="display-section" id="display-section">
+          <div class="display-box" id="display-box">
+            <input
+              type="text"
+              id="password-display"
+              class="password-input"
+              readonly
+              placeholder="Click Generate..."
+              aria-label="Generated Password Output"
+              title="Click to copy password"
+            />
+
+            <div class="display-actions" id="display-actions">
+              <!-- Regenerate Quick Button -->
+              <button
+                type="button"
+                id="refresh-btn"
+                class="icon-btn"
+                title="Regenerate password"
+                aria-label="Regenerate password"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                </svg>
+              </button>
+
+              <!-- Copy Password Button -->
+              <button
+                type="button"
+                id="copy-btn"
+                class="icon-btn"
+                title="Copy Password"
+                aria-label="Copy Password"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Copy Toast Notification -->
+          <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>Password copied!</span>
+          </div>
+
+          <!-- Password Strength Section -->
+          <div class="strength-container" id="strength-container">
+            <div class="strength-header">
+              <span class="strength-label">Password Strength:</span>
+              <span id="strength-text" class="strength-badge strong">Strong</span>
+            </div>
+            <div id="strength-bars" class="strength-bars level-3" aria-hidden="true">
+              <div class="strength-segment"></div>
+              <div class="strength-segment"></div>
+              <div class="strength-segment"></div>
+              <div class="strength-segment"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls Section -->
+        <div class="controls-section" id="controls-section">
+          <!-- Inline Validation Alert -->
+          <div id="validation-alert" class="validation-alert" role="alert" aria-live="assertive" hidden>
+            Please select at least one character type.
+          </div>
+
+          <!-- Password Length Control -->
+          <div class="control-group" id="length-control-group">
+            <div class="control-header">
+              <label for="length-slider" class="control-label">
+                Password Length: <span id="length-display" class="length-number">16</span>
+              </label>
+            </div>
+            <div class="slider-container">
+              <input
+                type="range"
+                id="length-slider"
+                min="8"
+                max="32"
+                value="16"
+                step="1"
+                aria-label="Password Length slider (8 to 32 characters)"
+              />
+            </div>
+            <div class="slider-bounds" aria-hidden="true">
+              <span>8</span>
+              <span>20</span>
+              <span>32</span>
+            </div>
+          </div>
+
+          <!-- Character Type Options -->
+          <div class="control-group" id="options-control-group">
+            <span class="options-title">Character Options</span>
+            <div class="options-grid">
+              <!-- Uppercase Letters -->
+              <label class="checkbox-card checked" for="include-uppercase">
+                <input type="checkbox" id="include-uppercase" checked />
+                <span class="custom-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <span class="checkbox-text">
+                  <span class="option-name">Uppercase Letters</span>
+                  <span class="option-sample">(A-Z)</span>
+                </span>
+              </label>
+
+              <!-- Lowercase Letters -->
+              <label class="checkbox-card checked" for="include-lowercase">
+                <input type="checkbox" id="include-lowercase" checked />
+                <span class="custom-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <span class="checkbox-text">
+                  <span class="option-name">Lowercase Letters</span>
+                  <span class="option-sample">(a-z)</span>
+                </span>
+              </label>
+
+              <!-- Numbers -->
+              <label class="checkbox-card checked" for="include-numbers">
+                <input type="checkbox" id="include-numbers" checked />
+                <span class="custom-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <span class="checkbox-text">
+                  <span class="option-name">Numbers</span>
+                  <span class="option-sample">(0-9)</span>
+                </span>
+              </label>
+
+              <!-- Symbols -->
+              <label class="checkbox-card checked" for="include-symbols">
+                <input type="checkbox" id="include-symbols" checked />
+                <span class="custom-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <span class="checkbox-text">
+                  <span class="option-name">Symbols</span>
+                  <span class="option-sample">(!@#$%^&*)</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Generate Password Button -->
+          <button type="button" id="generate-btn" class="generate-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            <span>Generate Password</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="app-footer" id="footer">
+        <div class="footer-badge" id="footer-badge">
+          <span>Pure HTML5 &bull; CSS3 &bull; Vanilla JavaScript</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Vanilla JavaScript File -->
+    <script src="./script.js"></script>
+  </body>
+</html>
